@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寰贸优选供应链 | Global Picks Supply Chain</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0B3D91;
+            --primary-light: #1565C0;
+            --accent: #FF6B00;
+            --accent-light: #FF8F33;
+            --dark: #1a1a2e;
+            --text: #333;
+            --text-light: #666;
+            --bg-light: #f5f7fa;
+            --white: #fff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; color: var(--text); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; }
+
+        /* ========== Navigation ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 10px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+        .navbar .container {
+            max-width: 1200px; margin: 0 auto; padding: 0 24px;
+            display: flex; align-items: center; justify-content: space-between; height: 72px;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 44px; height: 44px; background: var(--primary); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; color: #fff;
+            font-weight: 900; font-size: 18px;
+        }
+        .logo-text h1 { font-size: 20px; color: var(--primary); font-weight: 700; line-height: 1.2; }
+        .logo-text span { font-size: 11px; color: var(--text-light); letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            font-size: 15px; color: var(--text); font-weight: 500; position: relative;
+            padding: 4px 0; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--accent); color: #fff !important; padding: 8px 20px;
+            border-radius: 8px; font-weight: 600; transition: background 0.3s;
+        }
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { background: var(--accent-light); color: #fff !important; }
+
+        .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+        .mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; transition: 0.3s; }
+
+        /* ========== Hero ========== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #0B3D91 0%, #1565C0 40%, #0d47a1 100%);
+            position: relative; overflow: hidden; padding-top: 72px;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -10%; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero .container {
+            max-width: 1200px; margin: 0 auto; padding: 0 24px;
+            display: flex; align-items: center; gap: 60px; position: relative; z-index: 1;
+        }
+        .hero-content { flex: 1; color: #fff; }
+        .hero-badge {
+            display: inline-block; background: rgba(255,255,255,0.15); padding: 6px 16px;
+            border-radius: 20px; font-size: 13px; margin-bottom: 24px; letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .hero-content h2 {
+            font-size: 48px; font-weight: 800; line-height: 1.2; margin-bottom: 20px;
+        }
+        .hero-content h2 .highlight { color: var(--accent); }
+        .hero-content p {
+            font-size: 18px; line-height: 1.8; opacity: 0.9; max-width: 560px; margin-bottom: 36px;
+        }
+        .hero-buttons { display: flex; gap: 16px; }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent); color: #fff; padding: 14px 32px;
+            border-radius: 10px; font-weight: 600; font-size: 16px;
+            transition: all 0.3s; border: none; cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,0,0.3); }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: transparent; color: #fff; padding: 14px 32px;
+            border-radius: 10px; font-weight: 600; font-size: 16px;
+            border: 2px solid rgba(255,255,255,0.4); transition: all 0.3s;
+        }
+        .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+        .hero-visual { flex: 0 0 400px; }
+        .hero-stats {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15); border-radius: 16px;
+            padding: 24px; text-align: center; transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-card .icon { font-size: 32px; margin-bottom: 8px; }
+        .stat-card h3 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+        .stat-card p { font-size: 13px; opacity: 0.8; }
+
+        /* ========== Sections ========== */
+        section { padding: 100px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header .tag {
+            display: inline-block; background: rgba(11,61,145,0.08); color: var(--primary);
+            padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .section-header h2 { font-size: 36px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
+        .section-header p { font-size: 16px; color: var(--text-light); max-width: 600px; margin: 0 auto; }
+        .section-header .line {
+            width: 60px; height: 4px; background: var(--accent); border-radius: 2px;
+            margin: 20px auto 0;
+        }
+
+        /* ========== About ========== */
+        .about { background: var(--bg-light); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-content h3 { font-size: 28px; font-weight: 700; color: var(--dark); margin-bottom: 20px; line-height: 1.4; }
+        .about-content p { font-size: 16px; color: var(--text-light); line-height: 1.8; margin-bottom: 16px; }
+        .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+        .about-highlight {
+            background: #fff; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow);
+            display: flex; align-items: center; gap: 12px; transition: transform 0.3s;
+        }
+        .about-highlight:hover { transform: translateY(-3px); }
+        .about-highlight .icon-circle {
+            width: 44px; height: 44px; border-radius: 10px; display: flex;
+            align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+        }
+        .about-highlight span { font-weight: 600; font-size: 14px; color: var(--dark); }
+
+        .about-visual {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 20px; padding: 48px; color: #fff; position: relative; overflow: hidden;
+        }
+        .about-visual::before {
+            content: ''; position: absolute; top: -50px; right: -50px;
+            width: 200px; height: 200px; background: rgba(255,255,255,0.08); border-radius: 50%;
+        }
+        .about-visual h4 { font-size: 22px; margin-bottom: 24px; font-weight: 700; }
+        .about-visual ul li {
+            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.15);
+            font-size: 15px; display: flex; align-items: center; gap: 10px;
+        }
+        .about-visual ul li:last-child { border-bottom: none; }
+        .about-visual ul li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+
+        /* ========== Services ========== */
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .service-card {
+            background: #fff; border-radius: var(--radius); padding: 36px 28px;
+            box-shadow: var(--shadow); transition: all 0.3s; position: relative; overflow: hidden;
+            border: 1px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-6px); border-color: var(--primary);
+            box-shadow: 0 12px 40px rgba(11,61,145,0.12);
+        }
+        .service-card .card-icon {
+            width: 60px; height: 60px; border-radius: 14px; display: flex;
+            align-items: center; justify-content: center; font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .service-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--dark); }
+        .service-card p { font-size: 14px; color: var(--text-light); line-height: 1.7; margin-bottom: 20px; }
+        .service-card .features { border-top: 1px solid #eee; padding-top: 16px; }
+        .service-card .features li {
+            font-size: 13px; color: var(--text); padding: 4px 0;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .service-card .features li::before { content: '•'; color: var(--accent); font-weight: 700; font-size: 16px; }
+
+        /* ========== Advantages ========== */
+        .advantages { background: var(--bg-light); }
+        .adv-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 48px; flex-wrap: wrap; }
+        .adv-tab {
+            padding: 12px 28px; border-radius: 10px; font-weight: 600; font-size: 15px;
+            cursor: pointer; transition: all 0.3s; background: #fff; color: var(--text);
+            border: 2px solid transparent;
+        }
+        .adv-tab:hover { border-color: var(--primary-light); color: var(--primary); }
+        .adv-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .adv-content { display: none; }
+        .adv-content.active { display: block; }
+
+        .adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .adv-card {
+            background: #fff; border-radius: var(--radius); padding: 32px 24px; text-align: center;
+            box-shadow: var(--shadow); transition: transform 0.3s;
+        }
+        .adv-card:hover { transform: translateY(-4px); }
+        .adv-card .adv-icon {
+            width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+            display: flex; align-items: center; justify-content: center; font-size: 28px;
+        }
+        .adv-card h4 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+        .adv-card ul li {
+            font-size: 13px; color: var(--text-light); padding: 5px 0; line-height: 1.5;
+        }
+
+        /* ========== E-commerce Platforms ========== */
+        .platforms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .platform-section {
+            background: #fff; border-radius: var(--radius); padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        .platform-section h3 {
+            font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 24px;
+            padding-bottom: 16px; border-bottom: 2px solid var(--bg-light);
+        }
+        .platform-section h3 .badge {
+            display: inline-block; font-size: 12px; padding: 3px 10px;
+            border-radius: 6px; font-weight: 600; margin-left: 8px; vertical-align: middle;
+        }
+        .platform-items { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .platform-item h4 { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+        .platform-item ul li { font-size: 13px; color: var(--text-light); padding: 3px 0; }
+
+        /* ========== Contact ========== */
+        .contact { background: linear-gradient(135deg, #0B3D91 0%, #1565C0 100%); color: #fff; }
+        .contact .section-header .tag { background: rgba(255,255,255,0.15); color: #fff; }
+        .contact .section-header h2 { color: #fff; }
+        .contact .section-header p { color: rgba(255,255,255,0.8); }
+        .contact .section-header .line { background: var(--accent); }
+
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+        .contact-info { display: flex; flex-direction: column; gap: 24px; }
+        .contact-card {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius);
+            padding: 28px; transition: transform 0.3s;
+        }
+        .contact-card:hover { transform: translateY(-3px); }
+        .contact-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .contact-card p { font-size: 15px; opacity: 0.9; padding: 4px 0; }
+        .contact-card a { color: var(--accent-light); transition: color 0.3s; }
+        .contact-card a:hover { color: #fff; }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius);
+            padding: 36px;
+        }
+        .contact-form h3 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 14px; margin-bottom: 6px; opacity: 0.9; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 16px; border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
+            color: #fff; font-size: 14px; outline: none; transition: border 0.3s;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.5); }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--accent);
+        }
+        .form-group select option { background: var(--primary); color: #fff; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-submit {
+            width: 100%; padding: 14px; background: var(--accent); color: #fff;
+            border: none; border-radius: 10px; font-size: 16px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .form-submit:hover { background: var(--accent-light); }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--dark); color: rgba(255,255,255,0.7); padding: 48px 0 24px;
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand h3 { color: #fff; font-size: 20px; margin-bottom: 12px; }
+        .footer-brand p { font-size: 14px; line-height: 1.7; }
+        .footer h4 { color: #fff; font-size: 15px; margin-bottom: 16px; }
+        .footer ul li { padding: 4px 0; font-size: 14px; }
+        .footer ul li a:hover { color: var(--accent); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+            text-align: center; font-size: 13px;
+        }
+
+        /* ========== WhatsApp Float ========== */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; z-index: 999;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: #25D366; color: #fff; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 28px; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            transition: transform 0.3s; cursor: pointer;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .adv-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .hero-visual { flex: 0 0 320px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: absolute;
+                top: 72px; left: 0; width: 100%; background: #fff;
+                padding: 20px 24px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); gap: 16px;
+            }
+            .hero .container { flex-direction: column; text-align: center; }
+            .hero-content h2 { font-size: 32px; }
+            .hero-content p { margin: 0 auto 30px; }
+            .hero-buttons { justify-content: center; flex-wrap: wrap; }
+            .hero-visual { flex: auto; width: 100%; max-width: 400px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .adv-grid { grid-template-columns: 1fr 1fr; }
+            .platforms-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .about-highlights { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .adv-grid { grid-template-columns: 1fr; }
+            .hero-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .stat-card { padding: 16px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        /* ========== Scroll Animation ========== */
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="logo">
+            <div class="logo-icon">GP</div>
+            <div class="logo-text">
+                <h1>寰贸优选供应链</h1>
+                <span>GLOBAL PICKS SUPPLY CHAIN</span>
+            </div>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="about.html">企业简介</a>
+            <a href="services.html">业务产品</a>
+            <a href="advantages.html">服务优势</a>
+            <a href="contact.html" class="nav-cta">联系我们</a>
+        </div>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">🌍 端到端一站式供应链解决方案</div>
+            <h2>全球一盘货<br><span class="highlight">供应链服务</span>专家</h2>
+            <p>集国际电商、国内电商、直播、零售于一体的综合性数字贸易企业，为全球客户提供端到端的一站式供应链与物流解决方案</p>
+            <div class="hero-buttons">
+                <a href="contact.html" class="btn-primary">📞 立即咨询</a>
+                <a href="services.html" class="btn-outline">了解更多 →</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="icon">📦</div>
+                    <h3>仓配一体</h3>
+                    <p>国内云仓·高标仓</p>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">✈️</div>
+                    <h3>跨境物流</h3>
+                    <p>空·海·陆专线</p>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🛒</div>
+                    <h3>全球电商</h3>
+                    <p>国内+跨境双线</p>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🤝</div>
+                    <h3>7×24h</h3>
+                    <p>全天候服务响应</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="tag">ABOUT US</div>
+            <h2>企业简介</h2>
+            <p>专业采购·供销·批发·分销一体化解决方案</p>
+            <div class="line"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-content fade-up">
+                <h3>打通从源头到终端的价值链条，为您提供卓越高效的供应链服务</h3>
+                <p>寰贸优选供应链是一家集国际电商、国内电商、直播、零售于一体的综合性数字贸易企业，为全球客户提供端到端的一站式供应链与物流解决方案。</p>
+                <p>我们通过专业的采购、供销、批发、分销一体化解决方案，打通从源头到终端的价值链条，为您提供卓越高效的供应链服务。</p>
+                <div class="about-highlights">
+                    <div class="about-highlight">
+                        <div class="icon-circle" style="background:rgba(255,107,0,0.1);">🛍️</div>
+                        <span><a href="services.html">国内电商</a><br><small style="color:#999;">直播·货架·批发</small></span>
+                    </div>
+                    <div class="about-highlight">
+                        <div class="icon-circle" style="background:rgba(11,61,145,0.1);">🌍</div>
+                        <span><a href="services.html">跨境电商</a><br><small style="color:#999;">选品·营销·供应</small></span>
+                    </div>
+                    <div class="about-highlight">
+                        <div class="icon-circle" style="background:rgba(76,175,80,0.1);">🔗</div>
+                        <span><a href="services.html">供应链方案</a><br><small style="color:#999;">集采·营销·多供·物流</small></span>
+                    </div>
+                    <div class="about-highlight">
+                        <div class="icon-circle" style="background:rgba(156,39,176,0.1);">🚚</div>
+                        <span><a href="services.html">仓配物流</a><br><small style="color:#999;">国内+跨境+国际</small></span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual fade-up">
+                <h4>核心服务能力</h4>
+                <ul>
+                    <li>国内仓配一体服务</li>
+                    <li>跨境物流仓配服务</li>
+                    <li>国际标准快递服务</li>
+                    <li>跨境出海物流方案</li>
+                    <li>供应链解决方案（集采|营销|多供|物流|售后）</li>
+                    <li>全球一盘货供应链管理</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="tag">SERVICES</div>
+            <h2>业务产品</h2>
+            <p>端到端一站式供应链与物流解决方案</p>
+            <div class="line"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <div class="card-icon" style="background:rgba(255,107,0,0.1);">🛒</div>
+                <h3>电商销售</h3>
+                <p>国内+跨境双线布局，覆盖主流电商平台与全渠道销售模式</p>
+                <ul class="features">
+                    <li>国内：即时零售、直播、货架、私域</li>
+                    <li>跨境：直播、货架、短视频、达人</li>
+                    <li>直播投流 / 达人分销</li>
+                    <li>假日促销 / 海外包邮</li>
+                </ul>
+            </div>
+            <div class="service-card fade-up">
+                <div class="card-icon" style="background:rgba(11,61,145,0.1);">🔗</div>
+                <h3>供应链解决方案</h3>
+                <p>集采|营销|多供|物流|售后专业服务，全球一盘货供应链管理</p>
+                <ul class="features">
+                    <li>源头产业带直发，多地分仓次日达</li>
+                    <li>原产地集采控制成本</li>
+                    <li>智能主动补货稳定销量</li>
+                    <li>7×24小时服务响应</li>
+                </ul>
+            </div>
+            <div class="service-card fade-up">
+                <div class="card-icon" style="background:rgba(76,175,80,0.1);">🏭</div>
+                <h3>国内业务</h3>
+                <p>多类型仓库和配送资源，匹配需求提供极致性价比的仓配一体服务</p>
+                <ul class="features">
+                    <li>国内云仓 / 品牌商家仓 / 高标仓</li>
+                    <li>顺丰 / 中通 / 圆通 / 极兔等</li>
+                    <li>商家售后实时响应</li>
+                    <li>高性价比物流解决方案</li>
+                </ul>
+            </div>
+            <div class="service-card fade-up">
+                <div class="card-icon" style="background:rgba(156,39,176,0.1);">✈️</div>
+                <h3>跨境业务</h3>
+                <p>专业运营团队和国际物流资源，海外仓、国际干线、双边清关一站式</p>
+                <ul class="features">
+                    <li>跨境店铺代运营 / 选品开店</li>
+                    <li>国际专线（空·海·陆）</li>
+                    <li>海外仓（东南亚、中东）</li>
+                    <li>UPS / DHL / 极兔等国际快递</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Advantages -->
+<section class="advantages" id="advantages">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="tag">ADVANTAGES</div>
+            <h2>服务优势</h2>
+            <p>四大维度打造卓越供应链服务体验</p>
+            <div class="line"></div>
+        </div>
+        <div class="adv-tabs fade-up">
+            <div class="adv-tab active" data-tab="supply">供应链方案</div>
+            <div class="adv-tab" data-tab="domestic">国内业务</div>
+            <div class="adv-tab" data-tab="crossborder">跨境业务</div>
+        </div>
+
+        <div class="adv-content active" id="tab-supply">
+            <div class="adv-grid">
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(255,107,0,0.1);">⚡</div>
+                    <h4>效率</h4>
+                    <ul>
+                        <li>源头产业带直发缩短时间</li>
+                        <li>多地分仓次日达提升时效</li>
+                        <li>智能主动补货稳定销量</li>
+                        <li>7×24小时服务响应</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(11,61,145,0.1);">💰</div>
+                    <h4>成本</h4>
+                    <ul>
+                        <li>原产地集采优势控制成本</li>
+                        <li>快递分层服务匹配性价比</li>
+                        <li>仓配一体降低仓配成本</li>
+                        <li>国际核心代理竞争力拉满</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(76,175,80,0.1);">✅</div>
+                    <h4>质量</h4>
+                    <ul>
+                        <li>货品产地严选把控品质</li>
+                        <li>供应链全链路实时监控</li>
+                        <li>主动售后服务提升体验</li>
+                        <li>国际物流一单到底跟单</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(156,39,176,0.1);">🛡️</div>
+                    <h4>安全</h4>
+                    <ul>
+                        <li>完善的全链路监控体系</li>
+                        <li>物流仓关干配环节合规</li>
+                        <li>高价值货物保险服务</li>
+                        <li>物流环节全程监控追溯</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="adv-content" id="tab-domestic">
+            <div class="adv-grid">
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(255,107,0,0.1);">🏭</div>
+                    <h4>仓储</h4>
+                    <ul>
+                        <li>国内云仓</li>
+                        <li>品牌商家仓</li>
+                        <li>高标仓-顺丰</li>
+                        <li>仓储代运营</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(11,61,145,0.1);">🚚</div>
+                    <h4>配送</h4>
+                    <ul>
+                        <li>高端快递-顺丰</li>
+                        <li>标准快递-中通、圆通</li>
+                        <li>经济快递-极兔、申通</li>
+                        <li>特殊大件-德邦|顺丰|安能</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(76,175,80,0.1);">🎧</div>
+                    <h4>售后</h4>
+                    <ul>
+                        <li>商家售后客服实时响应</li>
+                        <li>主动售后催派提升妥投</li>
+                        <li>屏蔽异常网点分单服务</li>
+                        <li>重大会议管控服务方案</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(156,39,176,0.1);">💵</div>
+                    <h4>成本</h4>
+                    <ul>
+                        <li>仓配运营团队经验丰富</li>
+                        <li>多种类型仓库资源匹配</li>
+                        <li>多种快递对接匹配分单</li>
+                        <li>高性价比物流解决方案</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="adv-content" id="tab-crossborder">
+            <div class="adv-grid">
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(255,107,0,0.1);">🛒</div>
+                    <h4>跨境电商</h4>
+                    <ul>
+                        <li>跨境店铺代运营</li>
+                        <li>跨境店铺选品开店</li>
+                        <li>跨境独立站搭建</li>
+                        <li>跨境系统支持服务</li>
+                        <li>企业出海解决方案</li>
+                        <li>海外宣传、直播</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(11,61,145,0.1);">✈️</div>
+                    <h4>跨境物流</h4>
+                    <ul>
+                        <li>国际专线（空、海、陆）</li>
+                        <li>海外仓（东南亚、中东）</li>
+                        <li>优势干线（东南亚、中东、欧、美）</li>
+                        <li>国际快递-UPS、DHL、极兔等</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(76,175,80,0.1);">🌐</div>
+                    <h4>跨境海外仓</h4>
+                    <ul>
+                        <li>海外仓头程FBA</li>
+                        <li>海外仓本本服务</li>
+                        <li>海外仓代运营（闪电、极兔）</li>
+                        <li>对接本土快递（极兔、闪电、万色）</li>
+                    </ul>
+                </div>
+                <div class="adv-card fade-up">
+                    <div class="adv-icon" style="background:rgba(156,39,176,0.1);">🎁</div>
+                    <h4>增值服务</h4>
+                    <ul>
+                        <li>海外包裹退货服务</li>
+                        <li>跨境物流送货上门</li>
+                        <li>国内上门提货</li>
+                        <li>国内严选一件代发</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Platforms -->
+<section id="platforms">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="tag">PLATFORMS</div>
+            <h2>电商平台与业务范围</h2>
+            <p>覆盖国内主流平台与跨境全球渠道</p>
+            <div class="line"></div>
+        </div>
+        <div class="platforms-grid">
+            <div class="platform-section fade-up">
+                <h3>🇨🇳 国内电商 <span class="badge" style="background:rgba(255,107,0,0.1);color:var(--accent);">Domestic</span></h3>
+                <div class="platform-items">
+                    <div class="platform-item">
+                        <h4>电商平台</h4>
+                        <ul>
+                            <li>抖音</li>
+                            <li>淘宝</li>
+                            <li>京东</li>
+                        </ul>
+                    </div>
+                    <div class="platform-item">
+                        <h4>业务类型</h4>
+                        <ul>
+                            <li>直播电商</li>
+                            <li>货架电商</li>
+                            <li>即时零售</li>
+                            <li>线下实体</li>
+                        </ul>
+                    </div>
+                    <div class="platform-item">
+                        <h4>业务范围</h4>
+                        <ul>
+                            <li>食品</li>
+                            <li>衣服、鞋靴</li>
+                            <li>宠物用品</li>
+                            <li>百货用品</li>
+                        </ul>
+                    </div>
+                    <div class="platform-item">
+                        <h4>营销方式</h4>
+                        <ul>
+                            <li>直播投流</li>
+                            <li>达人分销</li>
+                            <li>假日促销</li>
+                            <li>活动打折</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="platform-section fade-up">
+                <h3>🌍 跨境电商 <span class="badge" style="background:rgba(11,61,145,0.1);color:var(--primary);">Cross-border</span></h3>
+                <div class="platform-items">
+                    <div class="platform-item">
+                        <h4>电商平台</h4>
+                        <ul>
+                            <li>TikTok</li>
+                            <li>Amazon</li>
+                            <li>Shopee 虾皮</li>
+                            <li>AliExpress 速卖通</li>
+                            <li>SHEIN</li>
+                        </ul>
+                    </div>
+                    <div class="platform-item">
+                        <h4>业务类型</h4>
+                        <ul>
+                            <li>直播电商</li>
+                            <li>货架电商</li>
+                            <li>短视频</li>
+                            <li>达人分销</li>
+                        </ul>
+                    </div>
+                    <div class="platform-item">
+                        <h4>业务范围</h4>
+                        <ul>
+                            <li>鞋靴</li>
+                            <li>家居</li>
+                            <li>宠物用品</li>
+                        </ul>
+                    </div>
+                    <div class="platform-item">
+                        <h4>营销方式</h4>
+                        <ul>
+                            <li>直播投流</li>
+                            <li>达人分销</li>
+                            <li>海外包邮</li>
+                            <li>假日促销</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-header fade-up">
+            <div class="tag">CONTACT</div>
+            <h2>联系我们</h2>
+            <p>国内业务 · 跨境业务 · 全天候服务</p>
+            <div class="line"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-up">
+                <div class="contact-card">
+                    <h4>🏢 <a href="contact.html">国内业务</a></h4>
+                    <p>电话：<a href="tel:+8617628043008">+86 17628043008</a></p>
+                    <p>邮箱：<a href="mailto:peng.gavin@outlook.com">peng.gavin@outlook.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <h4>🌐 <a href="contact.html">跨境业务</a></h4>
+                    <p>电话：<a href="tel:+85366664392">+853 66664392</a></p>
+                    <p>邮箱：<a href="mailto:peng.gavin@outlook.com">peng.gavin@outlook.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <h4>📍 <a href="contact.html">公司地址</a></h4>
+                    <p>四川省成都市双流区腾飞十路88号</p>
+                    <p>Hong Kong Kowloon City</p>
+                </div>
+                <div class="contact-card">
+                    <h4>💬 <a href="contact.html">微信咨询</a></h4>
+                    <p>微信号：17628043008</p>
+                    <p>扫码添加微信，快速获取报价</p>
+                </div>
+                <div class="contact-card">
+                    <h4>📘 <a href="contact.html">Facebook</a></h4>
+                    <p>+86 17628043008</p>
+                </div>
+                <div class="contact-card">
+                    <h4>📱 <a href="contact.html">WhatsApp</a></h4>
+                    <p><a href="https://wa.me/85366649652" target="_blank">+853 66649652</a></p>
+                </div>
+            </div>
+            <div class="contact-form fade-up">
+                <h3>📝 在线咨询</h3>
+                <form id="inquiryForm" onsubmit="return handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>姓名</label>
+                            <input type="text" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话</label>
+                            <input type="tel" placeholder="请输入您的电话" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>咨询业务</label>
+                        <select required>
+                            <option value="">请选择咨询业务类型</option>
+                            <option value="domestic-ecom">国内电商销售</option>
+                            <option value="cross-ecom">跨境电商销售</option>
+                            <option value="supply-chain">供应链解决方案</option>
+                            <option value="domestic-logistics">国内仓配物流</option>
+                            <option value="cross-logistics">跨境物流服务</option>
+                            <option value="overseas-warehouse">海外仓服务</option>
+                            <option value="other">其他业务</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>留言内容</label>
+                        <textarea placeholder="请描述您的需求，我们将尽快回复..." rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">提交咨询</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>寰贸优选供应链</h3>
+                <p>Global Picks Supply Chain<br>集国际电商、国内电商、直播、零售于一体的综合性数字贸易企业，为全球客户提供端到端的一站式供应链与物流解决方案。</p>
+            </div>
+            <div>
+                <h4>业务板块</h4>
+                <ul>
+                    <li><a href="services.html">电商销售</a></li>
+                    <li><a href="services.html">供应链方案</a></li>
+                    <li><a href="services.html">国内仓配</a></li>
+                    <li><a href="services.html">跨境物流</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>服务优势</h4>
+                <ul>
+                    <li><a href="advantages.html">效率保障</a></li>
+                    <li><a href="advantages.html">成本优化</a></li>
+                    <li><a href="advantages.html">质量管控</a></li>
+                    <li><a href="advantages.html">安全保障</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>联系方式</h4>
+                <ul>
+                    <li>国内：+86 17628043008</li>
+                    <li>跨境：+853 66664392</li>
+                    <li>微信：17628043008</li>
+                    <li><a href="mailto:peng.gavin@outlook.com">peng.gavin@outlook.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 寰贸优选供应链 Global Picks Supply Chain. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/85366649652" target="_blank" class="whatsapp-float" title="WhatsApp咨询">💬</a>
+
+<script>
+// Mobile menu toggle
+document.getElementById('mobileToggle').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+    });
+});
+
+// Advantage tabs
+document.querySelectorAll('.adv-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+        document.querySelectorAll('.adv-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.adv-content').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    });
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Form submit handler
+function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.querySelector('input[type="text"]').value;
+    const phone = form.querySelector('input[type="tel"]').value;
+    const business = form.querySelector('select').value;
+    const message = form.querySelector('textarea').value;
+
+    // Build WhatsApp message
+    const text = `你好，我是${name}，电话：${phone}。咨询业务：${business}。${message ? '需求：' + message : ''}`;
+    const url = `https://wa.me/8617628043008?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+
+    // Show confirmation
+    const btn = form.querySelector('.form-submit');
+    const original = btn.textContent;
+    btn.textContent = '✓ 已跳转WhatsApp，稍后回复您';
+    btn.style.background = '#4CAF50';
+    setTimeout(() => { btn.textContent = original; btn.style.background = ''; }, 3000);
+
+    return false;
+}
+
+// Navbar scroll effect
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+    } else {
+        navbar.style.boxShadow = '0 1px 10px rgba(0,0,0,0.06)';
+    }
+});
+</script>
+
+</body>
+</html>

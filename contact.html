@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 寰贸优选供应链</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0B3D91;
+            --primary-light: #1565C0;
+            --accent: #FF6B00;
+            --accent-light: #FF8F33;
+            --dark: #1a1a2e;
+            --text: #333;
+            --text-light: #666;
+            --bg-light: #f5f7fa;
+            --white: #fff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; color: var(--text); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; }
+
+        /* ========== Navigation ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 10px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+        .navbar .container {
+            max-width: 1200px; margin: 0 auto; padding: 0 24px;
+            display: flex; align-items: center; justify-content: space-between; height: 72px;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 44px; height: 44px; background: var(--primary); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; color: #fff;
+            font-weight: 900; font-size: 18px;
+        }
+        .logo-text h1 { font-size: 20px; color: var(--primary); font-weight: 700; line-height: 1.2; }
+        .logo-text span { font-size: 11px; color: var(--text-light); letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            font-size: 15px; color: var(--text); font-weight: 500; position: relative;
+            padding: 4px 0; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--primary); }
+        .nav-links a.active::after { width: 100%; }
+        .nav-cta {
+            background: var(--accent); color: #fff !important; padding: 8px 20px;
+            border-radius: 8px; font-weight: 600; transition: background 0.3s;
+        }
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { background: var(--accent-light); color: #fff !important; }
+
+        .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+        .mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; transition: 0.3s; }
+
+        /* ========== Page Header ========== */
+        .page-header {
+            background: linear-gradient(135deg, #0B3D91 0%, #1565C0 100%);
+            padding: 140px 0 80px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .breadcrumb {
+            font-size: 14px;
+            margin-bottom: 16px;
+            opacity: 0.85;
+        }
+        .breadcrumb a { color: #fff; opacity: 0.85; transition: opacity 0.3s; }
+        .breadcrumb a:hover { opacity: 1; }
+        .page-header h1 { font-size: 42px; font-weight: 800; margin-bottom: 12px; }
+        .page-header p { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+        .page-header .accent { color: var(--accent); }
+
+        /* ========== Contact Section ========== */
+        section { padding: 80px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ========== Contact Grid ========== */
+        .contact-section { background: var(--bg-light); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+        
+        .contact-info { display: flex; flex-direction: column; gap: 24px; }
+        .contact-card {
+            background: #fff; border-radius: var(--radius); padding: 28px;
+            box-shadow: var(--shadow); transition: transform 0.3s;
+        }
+        .contact-card:hover { transform: translateY(-3px); }
+        .contact-card h4 { 
+            font-size: 18px; font-weight: 700; margin-bottom: 16px; 
+            display: flex; align-items: center; gap: 10px;
+            color: var(--dark);
+        }
+        .contact-card h4 .icon { font-size: 24px; }
+        .contact-card p { font-size: 15px; color: var(--text-light); padding: 4px 0; }
+        .contact-card a { color: var(--accent); font-weight: 600; transition: color 0.3s; }
+        .contact-card a:hover { color: var(--accent-light); text-decoration: underline; }
+        
+        .contact-card.highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #fff;
+        }
+        .contact-card.highlight h4 { color: #fff; }
+        .contact-card.highlight p { color: rgba(255,255,255,0.9); }
+        .contact-card.highlight a { color: var(--accent-light); }
+
+        /* ========== Form ========== */
+        .contact-form-wrapper {
+            background: #fff; border-radius: var(--radius); padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        .contact-form-wrapper h3 {
+            font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 8px;
+        }
+        .contact-form-wrapper > p {
+            font-size: 15px; color: var(--text-light); margin-bottom: 28px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { 
+            display: block; font-size: 14px; font-weight: 600; 
+            margin-bottom: 8px; color: var(--dark);
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 14px 16px; border-radius: 10px;
+            border: 1px solid #e0e0e0; background: #fafafa;
+            font-size: 15px; outline: none; transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(11,61,145,0.1);
+        }
+        .form-group select option { color: var(--text); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-submit {
+            width: 100%; padding: 16px; background: var(--accent); color: #fff;
+            border: none; border-radius: 10px; font-size: 16px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; display: flex;
+            align-items: center; justify-content: center; gap: 8px;
+        }
+        .form-submit:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+        /* ========== Map Section ========== */
+        .map-section { background: #fff; }
+        .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .map-info h3 { font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 20px; }
+        .map-info p { font-size: 15px; color: var(--text-light); margin-bottom: 16px; line-height: 1.7; }
+        .map-info ul { margin-top: 24px; }
+        .map-info ul li {
+            font-size: 15px; color: var(--text); padding: 8px 0;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .map-info ul li .icon { font-size: 20px; }
+        .map-placeholder {
+            background: linear-gradient(135deg, #e8eef4 0%, #d4dde8 100%);
+            border-radius: var(--radius); height: 350px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--text-light); text-align: center;
+        }
+        .map-placeholder .icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+        .map-placeholder p { font-size: 16px; font-weight: 500; }
+
+        /* ========== Business Cards ========== */
+        .business-section { background: var(--bg-light); }
+        .business-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+        .business-card {
+            background: #fff; border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .business-header {
+            padding: 24px 28px; color: #fff;
+        }
+        .business-header h4 {
+            font-size: 20px; font-weight: 700;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .business-body { padding: 28px; }
+        .business-body ul li {
+            font-size: 14px; color: var(--text-light); padding: 8px 0;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .business-body ul li::before { content: '📞'; }
+        .business-body ul li.email::before { content: '📧'; }
+        .business-body ul li.time::before { content: '⏰'; }
+
+        /* ========== CTA ========== */
+        .cta-section {
+            background: linear-gradient(135deg, #0B3D91 0%, #1565C0 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+        }
+        .cta-section h2 { font-size: 32px; font-weight: 800; margin-bottom: 16px; }
+        .cta-section p { font-size: 18px; opacity: 0.9; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent); color: #fff; padding: 14px 32px;
+            border-radius: 10px; font-weight: 600; font-size: 16px;
+            transition: all 0.3s; border: none; cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,0,0.3); }
+        .btn-whatsapp {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #25D366; color: #fff; padding: 14px 32px;
+            border-radius: 10px; font-weight: 600; font-size: 16px;
+            transition: all 0.3s;
+        }
+        .btn-whatsapp:hover { background: #20bd5a; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.3); }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--dark); color: rgba(255,255,255,0.7); padding: 48px 0 24px;
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand h3 { color: #fff; font-size: 20px; margin-bottom: 12px; }
+        .footer-brand p { font-size: 14px; line-height: 1.7; }
+        .footer h4 { color: #fff; font-size: 15px; margin-bottom: 16px; }
+        .footer ul li { padding: 4px 0; font-size: 14px; }
+        .footer ul li a:hover { color: var(--accent); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+            text-align: center; font-size: 13px;
+        }
+
+        /* ========== WhatsApp Float ========== */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; z-index: 999;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: #25D366; color: #fff; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 28px; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            transition: transform 0.3s; cursor: pointer;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .map-grid { grid-template-columns: 1fr; }
+            .business-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: absolute;
+                top: 72px; left: 0; width: 100%; background: #fff;
+                padding: 20px 24px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); gap: 16px;
+            }
+            .page-header { padding: 120px 0 60px; }
+            .page-header h1 { font-size: 32px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">GP</div>
+            <div class="logo-text">
+                <h1>寰贸优选供应链</h1>
+                <span>GLOBAL PICKS SUPPLY CHAIN</span>
+            </div>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="about.html">企业简介</a>
+            <a href="services.html">业务产品</a>
+            <a href="advantages.html">服务优势</a>
+            <a href="contact.html" class="active nav-cta">联系我们</a>
+        </div>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb">首页 &gt; <a href="index.html">联系我们</a></div>
+        <h1>联系我们</h1>
+        <p>国内业务 · 跨境业务 · <span class="accent">全天候服务</span></p>
+    </div>
+</section>
+
+<!-- Contact Info -->
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-card highlight">
+                    <h4><span class="icon">🏢</span> 成都总部</h4>
+                    <p>电话：<a href="tel:+8617628043008">+86 17628043008</a></p>
+                    <p>地址：四川省成都市双流区腾飞十路88号</p>
+                    <p>服务时间：周一至周六 9:00-18:00</p>
+                </div>
+                <div class="contact-card">
+                    <h4><span class="icon">🌐</span> 跨境业务</h4>
+                    <p>电话：<a href="tel:+85366664392">+853 66664392</a></p>
+                    <p>服务时间：周一至周五 9:00-18:00</p>
+                </div>
+                <div class="contact-card">
+                    <h4><span class="icon">💬</span> 即时通讯</h4>
+                    <p>微信：<a href="#">17628043008</a></p>
+                    <p>WhatsApp：<a href="https://wa.me/85366649652" target="_blank">+853 66649652</a></p>
+                    <p>Facebook：+86 17628043008</p>
+                </div>
+                <div class="contact-card">
+                    <h4><span class="icon">📧</span> 邮箱</h4>
+                    <p><a href="mailto:peng.gavin@outlook.com">peng.gavin@outlook.com</a></p>
+                </div>
+            </div>
+            <div class="contact-form-wrapper">
+                <h3>📝 在线咨询</h3>
+                <p>填写以下表单，我们会尽快与您联系</p>
+                <form id="inquiryForm" onsubmit="return handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>您的姓名 *</label>
+                            <input type="text" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话 *</label>
+                            <input type="tel" placeholder="请输入您的电话" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>电子邮箱</label>
+                            <input type="email" placeholder="请输入您的邮箱">
+                        </div>
+                        <div class="form-group">
+                            <label>所在地区</label>
+                            <select>
+                                <option value="">请选择</option>
+                                <option value="china">中国大陆</option>
+                                <option value="hongkong">中国香港</option>
+                                <option value="macau">中国澳门</option>
+                                <option value="taiwan">中国台湾</option>
+                                <option value="overseas">海外其他地区</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>咨询业务类型 *</label>
+                        <select required>
+                            <option value="">请选择咨询业务类型</option>
+                            <option value="domestic-ecom">国内电商销售</option>
+                            <option value="cross-ecom">跨境电商销售</option>
+                            <option value="supply-chain">供应链解决方案</option>
+                            <option value="domestic-logistics">国内仓配物流</option>
+                            <option value="cross-logistics">跨境物流服务</option>
+                            <option value="overseas-warehouse">海外仓服务</option>
+                            <option value="cooperation">商务合作</option>
+                            <option value="other">其他业务</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>留言内容</label>
+                        <textarea placeholder="请描述您的需求，我们将尽快回复您..." rows="5"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        <span>📨</span> 提交咨询
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+    <div class="container">
+        <div class="map-grid">
+            <div class="map-info">
+                <h3>📍 公司地址</h3>
+                <p>寰贸优选供应链总部位于中国西南地区重要的中心城市——成都，地处双流区核心地段，交通便利，物流发达。</p>
+                <p>公司同时在香港设有跨境业务中心，辐射全球市场，为客户提供全方位的国际贸易和物流服务。</p>
+                <ul>
+                    <li><span class="icon">🏢</span> 成都总部：四川省成都市双流区腾飞十路88号</li>
+
+                </ul>
+            </div>
+            <div class="map-placeholder">
+                <div class="icon">🗺️</div>
+                <p>地图加载中...</p>
+                <small style="margin-top:8px;">四川省成都市双流区腾飞十路88号</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Business Contact -->
+<section class="business-section">
+    <div class="container">
+        <div class="business-grid">
+            <div class="business-card">
+                <div class="business-header" style="background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);">
+                    <h4>🏢 国内业务咨询</h4>
+                </div>
+                <div class="business-body">
+                    <ul>
+                        <li>+86 17628043008</li>
+                        <li class="email">peng.gavin@outlook.com</li>
+                        <li class="time">周一至周六 9:00-18:00</li>
+                    </ul>
+                    <p style="margin-top:16px;font-size:13px;color:var(--text-light);">国内电商销售、国内仓配物流、供应链解决方案等业务咨询</p>
+                    <a href="tel:+8617628043008" class="btn-primary" style="margin-top:16px;width:100%;justify-content:center;">
+                        📞 立即拨打
+                    </a>
+                </div>
+            </div>
+            <div class="business-card">
+                <div class="business-header" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);">
+                    <h4>🌐 跨境业务咨询</h4>
+                </div>
+                <div class="business-body">
+                    <ul>
+                        <li>+853 66664392</li>
+                        <li>+853 66649652 (WhatsApp)</li>
+                        <li class="email">peng.gavin@outlook.com</li>
+                    </ul>
+                    <p style="margin-top:16px;font-size:13px;color:var(--text-light);">跨境电商运营、跨境物流、海外仓服务、出海解决方案等咨询</p>
+                    <a href="https://wa.me/85366649652" target="_blank" class="btn-whatsapp" style="margin-top:16px;width:100%;justify-content:center;">
+                        💬 WhatsApp咨询
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>期待与您合作</h2>
+        <p>无论是国内业务还是跨境业务，我们都将为您提供专业的服务支持</p>
+        <div class="cta-buttons">
+            <a href="tel:+8617628043008" class="btn-primary">📞 国内业务热线</a>
+            <a href="https://wa.me/85366649652" target="_blank" class="btn-whatsapp">💬 跨境WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>寰贸优选供应链</h3>
+                <p>Global Picks Supply Chain<br>集国际电商、国内电商、直播、零售于一体的综合性数字贸易企业，为全球客户提供端到端的一站式供应链与物流解决方案。</p>
+            </div>
+            <div>
+                <h4>业务板块</h4>
+                <ul>
+                    <li><a href="services.html">电商销售</a></li>
+                    <li><a href="services.html">供应链方案</a></li>
+                    <li><a href="services.html">国内仓配</a></li>
+                    <li><a href="services.html">跨境物流</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>服务优势</h4>
+                <ul>
+                    <li><a href="advantages.html">效率保障</a></li>
+                    <li><a href="advantages.html">成本优化</a></li>
+                    <li><a href="advantages.html">质量管控</a></li>
+                    <li><a href="advantages.html">安全保障</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>联系方式</h4>
+                <ul>
+                    <li>国内：+86 17628043008</li>
+                    <li>跨境：+853 66664392</li>
+                    <li>微信：17628043008</li>
+                    <li><a href="mailto:peng.gavin@outlook.com">peng.gavin@outlook.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 寰贸优选供应链 Global Picks Supply Chain. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/85366649652" target="_blank" class="whatsapp-float" title="WhatsApp咨询">💬</a>
+
+<script>
+// Mobile menu toggle
+document.getElementById('mobileToggle').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+    });
+});
+
+// Form submit handler
+function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.querySelector('input[type="text"]').value;
+    const phone = form.querySelector('input[type="tel"]').value;
+    const email = form.querySelector('input[type="email"]').value;
+    const region = form.querySelector('select').value;
+    const business = form.querySelectorAll('select')[1].value;
+    const message = form.querySelector('textarea').value;
+
+    // Build WhatsApp message
+    let text = `你好，我是${name}，电话：${phone}`;
+    if (email) text += `，邮箱：${email}`;
+    if (region) text += `，所在地区：${region}`;
+    text += `。咨询业务：${business}`;
+    if (message) text += `。需求：${message}`;
+    
+    const url = `https://wa.me/8617628043008?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+
+    // Show confirmation
+    const btn = form.querySelector('.form-submit');
+    const original = btn.innerHTML;
+    btn.innerHTML = '<span>✓</span> 已跳转WhatsApp，稍后回复您';
+    btn.style.background = '#25D366';
+    setTimeout(() => { btn.innerHTML = original; btn.style.background = ''; }, 3000);
+
+    return false;
+}
+</script>
+
+</body>
+</html>
